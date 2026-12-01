@@ -77,6 +77,12 @@
     <Compile Include="frmKullaniciProfil.Designer.cs">
       <DependentUpon>frmKullaniciProfil.cs</DependentUpon>
     </Compile>
+    <Compile Include="frmRolYonetimi.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="frmRolYonetimi.Designer.cs">
+      <DependentUpon>frmRolYonetimi.cs</DependentUpon>
+    </Compile>
     <Compile Include="frmYeniPersonel.cs">
       <SubType>Form</SubType>
     </Compile>

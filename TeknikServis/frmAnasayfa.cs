@@ -11,6 +11,7 @@ namespace TeknikServis
         public frmAnasayfa()
         {
             InitializeComponent();
+            
         }
 
         private void PanelleriKapat()
@@ -676,9 +677,8 @@ namespace TeknikServis
         // ==================== 5. YETKİ İŞLEMLERİ ====================
         private void btnYetkiIslemleri_Click(object sender, EventArgs e)
         {
-            PanelleriKapat();
-            PnlYetkiIslemleri.Visible = true;
-            YetkiDoldur();
+            frmRolYonetimi rolForm = new frmRolYonetimi();
+            rolForm.ShowDialog();
         }
 
         private void cmbYetkiler_SelectionChangeCommitted(object sender, EventArgs e)
@@ -956,10 +956,7 @@ namespace TeknikServis
             frmCihazKayit ck = new frmCihazKayit();
             ck.Show();
         }
-        private void frmAnasayfa_Load(object sender, EventArgs e)
-        {
-            KullaniciBilgileriniGetir();
-        }
+        
 
         public void KullaniciBilgileriniGetir()
         {
@@ -986,6 +983,52 @@ namespace TeknikServis
             frmKullaniciProfil profil = new frmKullaniciProfil();
             profil.ShowDialog();
             KullaniciBilgileriniGetir(); // Profilde fotoğraf değiştiyse anasayfayı güncelle
+        }
+        private void frmAnasayfa_Load(object sender, EventArgs e)
+        {
+            KullaniciBilgileriniGetir();
+            YetkileriUygula();
+        }
+
+        private void YetkileriUygula()
+        {
+            using (SqlConnection con = new SqlConnection(Ayar.conString))
+            {
+                con.Open();
+                SqlCommand cmd = new SqlCommand("SELECT * FROM Yetkilendirme WHERE YetkiID=@p1", con);
+                cmd.Parameters.AddWithValue("@p1", Ayar.YetkiID);
+                SqlDataReader dr = cmd.ExecuteReader();
+                if (dr.Read())
+                {
+                    bool pEkle = Convert.ToBoolean(dr["PersonelEkle"]);
+                    bool pSil = Convert.ToBoolean(dr["PersonelSil"]);
+                    bool kAc = Convert.ToBoolean(dr["KayitAcma"]);
+                    bool kTamamla = Convert.ToBoolean(dr["KayitTamamlama"]);
+                    bool yParca = Convert.ToBoolean(dr["YedekParcaIslemleri"]);
+                    bool cIslem = Convert.ToBoolean(dr["CariIslemleri"]);
+                    bool sAyar = Convert.ToBoolean(dr["SistemAyarlari"]);
+
+                    // 1. CİHAZ İŞLEMLERİ (Servis & Müşteri Hizmetleri)
+                    button1.Visible = kAc || kTamamla;
+                    btnCihazIslemleriCihazKayit.Visible = kAc;
+
+                    // 2. CARİ İŞLEMLERİ (Muhasebe & Satış)
+                    button2.Visible = cIslem;
+
+                    // 3. PERSONEL İŞLEMLERİ (Yönetici / İK)
+                    button3.Visible = pEkle || pSil;
+                    btnPersonelEkle.Visible = pEkle;
+                    btnPersonelDuzenle.Visible = pEkle || pSil;
+
+                    // 4. SİSTEM AYARLARI (Yedek Parça / Satış / Sistem)
+                    button4.Visible = sAyar || yParca;
+                    btnMarkaIslemleri.Visible = sAyar;
+                    btnCihazIslemleri.Visible = sAyar;
+                    btnYedekParcaKategorisi.Visible = sAyar || yParca;
+                    btnYedekParcaIslemleri.Visible = yParca;
+                    btnYetkiIslemleri.Visible = sAyar;
+                }
+            }
         }
     }
 }
