@@ -13,6 +13,7 @@ namespace TeknikServis
 
         private void Form1_Load(object sender, EventArgs e)
         {
+            Ayar.OtomatikBaglantiBul();
             if (!Ayar.XmlOkuVeBaglantiKur())
             {
                 DatabaseBilgileri dbForm = new DatabaseBilgileri();

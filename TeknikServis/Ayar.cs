@@ -31,7 +31,24 @@ namespace TeknikServis
                 }
             }
         }
-
+        public static void OtomatikBaglantiBul()
+        {
+            string[] sunucular = { @".\SQLEXPRESS", "localhost", "." };
+            foreach (string sunucu in sunucular)
+            {
+                string testString = $@"Data Source={sunucu};Initial Catalog=TeknikServis;Integrated Security=True;TrustServerCertificate=True;Connect Timeout=2;";
+                try
+                {
+                    using (System.Data.SqlClient.SqlConnection con = new System.Data.SqlClient.SqlConnection(testString))
+                    {
+                        con.Open();
+                        conString = testString; // Hangisi açılırsa onu kullan
+                        return;
+                    }
+                }
+                catch { /* Diğer sunucuyu dene */ }
+            }
+        }
         public static string SifreCoz(string cozulecekDeger, string anahtar)
         {
             byte[] data = Convert.FromBase64String(cozulecekDeger);
