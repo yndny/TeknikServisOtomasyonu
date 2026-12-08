@@ -55,24 +55,16 @@ namespace TeknikServis
         private void button2_Click(object sender, EventArgs e)
         {
             PanelleriKapat();
-            if (PnlCari.Visible == false)
-            {
-                button2.BackColor = Color.DarkCyan;
-                button1.BackColor = Color.FromArgb(30, 30, 40);
-                button3.BackColor = Color.FromArgb(30, 30, 40);
-                button4.BackColor = Color.FromArgb(30, 30, 40);
-                button5.BackColor = Color.FromArgb(30, 30, 40);
+            button2.BackColor = Color.DarkCyan;
+            button1.BackColor = Color.FromArgb(30, 30, 40);
+            button3.BackColor = Color.FromArgb(30, 30, 40);
+            button4.BackColor = Color.FromArgb(30, 30, 40);
+            button5.BackColor = Color.FromArgb(30, 30, 40);
 
-                PnlCari.Visible = true;
-                PnlPersonel.Visible = false;
-                PnlSistem.Visible = false;
-                PnlCihaz.Visible = false;
-            }
-            else
-            {
-                PnlCari.Visible = false;
-                button2.BackColor = Color.FromArgb(30, 30, 40);
-            }
+            frmCariIslemler cariForm = new frmCariIslemler();
+            cariForm.ShowDialog();
+
+            button2.BackColor = Color.FromArgb(30, 30, 40);
         }
 
         private void button3_Click(object sender, EventArgs e)
@@ -978,6 +970,11 @@ namespace TeknikServis
             }
         }
 
+        private void btnSistemLimitAyarlari_Click(object sender, EventArgs e)
+        {
+            frmSistemAyarlari sistemForm = new frmSistemAyarlari();
+            sistemForm.ShowDialog();
+        }
         private void KullaniciProfiliAc_Click(object sender, EventArgs e)
         {
             frmKullaniciProfil profil = new frmKullaniciProfil();
@@ -1027,6 +1024,7 @@ namespace TeknikServis
                     btnYedekParcaKategorisi.Visible = sAyar || yParca;
                     btnYedekParcaIslemleri.Visible = yParca;
                     btnYetkiIslemleri.Visible = sAyar;
+                    btnSistemLimitAyarlari.Visible = sAyar;
                 }
             }
         }

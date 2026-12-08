@@ -15,6 +15,7 @@
 
         private void InitializeComponent()
         {
+            this.btnSistemLimitAyarlari = new System.Windows.Forms.Button();
             this.PnlUst = new System.Windows.Forms.Panel();
             this.lblKullaniciAdi = new System.Windows.Forms.LinkLabel();
             this.pictureBox1 = new System.Windows.Forms.PictureBox();
@@ -362,6 +363,7 @@
             // 
             this.PnlSistem.BackColor = System.Drawing.Color.DarkCyan;
             this.PnlSistem.Controls.Add(this.btnYetkiIslemleri);
+            this.PnlSistem.Controls.Add(this.btnSistemLimitAyarlari);
             this.PnlSistem.Controls.Add(this.btnYedekParcaIslemleri);
             this.PnlSistem.Controls.Add(this.btnYedekParcaKategorisi);
             this.PnlSistem.Controls.Add(this.btnCihazIslemleri);
@@ -451,6 +453,22 @@
             this.btnYetkiIslemleri.Text = "YETKİ İŞLEMLERİ";
             this.btnYetkiIslemleri.UseVisualStyleBackColor = false;
             this.btnYetkiIslemleri.Click += new System.EventHandler(this.btnYetkiIslemleri_Click);
+            // 
+            // btnSistemLimitAyarlari
+            // 
+            this.btnSistemLimitAyarlari.BackColor = System.Drawing.Color.DarkCyan;
+            this.btnSistemLimitAyarlari.Cursor = System.Windows.Forms.Cursors.Hand;
+            this.btnSistemLimitAyarlari.Dock = System.Windows.Forms.DockStyle.Left;
+            this.btnSistemLimitAyarlari.FlatAppearance.BorderSize = 0;
+            this.btnSistemLimitAyarlari.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
+            this.btnSistemLimitAyarlari.Font = new System.Drawing.Font("Tahoma", 9.5F, System.Drawing.FontStyle.Bold);
+            this.btnSistemLimitAyarlari.ForeColor = System.Drawing.Color.WhiteSmoke;
+            this.btnSistemLimitAyarlari.Name = "btnSistemLimitAyarlari";
+            this.btnSistemLimitAyarlari.Size = new System.Drawing.Size(180, 75);
+            this.btnSistemLimitAyarlari.TabIndex = 10;
+            this.btnSistemLimitAyarlari.Text = "LİMİT VE MAİL AYARLARI";
+            this.btnSistemLimitAyarlari.UseVisualStyleBackColor = false;
+            this.btnSistemLimitAyarlari.Click += new System.EventHandler(this.btnSistemLimitAyarlari_Click);
             // 
             // PnlMarkaIslemleri
             // 
@@ -1897,6 +1915,7 @@
             this.Load += new System.EventHandler(this.frmAnasayfa_Load);
         }
 
+        private System.Windows.Forms.Button btnSistemLimitAyarlari;
         private System.Windows.Forms.Panel PnlUst;
         private System.Windows.Forms.Button button5;
         private System.Windows.Forms.Button button4;

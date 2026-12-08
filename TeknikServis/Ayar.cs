@@ -4,6 +4,8 @@ using System.Security.Cryptography;
 using System.Text;
 using System.Windows.Forms;
 using System.Xml;
+using System.Net;
+using System.Net.Mail;
 
 namespace TeknikServis
 {
@@ -81,6 +83,57 @@ namespace TeknikServis
             catch
             {
                 conString = @"Data Source=.\SQLEXPRESS;Initial Catalog=TeknikServis;Integrated Security=True";
+                return false;
+            }
+        }
+        public static bool MailGonder(string aliciMail, string konu, string icerik, out string hataMesaji)
+        {
+            hataMesaji = "";
+            try
+            {
+                string gonderen = "", sifre = "", sunucu = "smtp.gmail.com";
+                int port = 587;
+                bool ssl = true;
+
+                using (System.Data.SqlClient.SqlConnection con = new System.Data.SqlClient.SqlConnection(conString))
+                {
+                    con.Open();
+                    System.Data.SqlClient.SqlCommand cmd = new System.Data.SqlClient.SqlCommand("SELECT TOP 1 * FROM MailAyarlari", con);
+                    System.Data.SqlClient.SqlDataReader dr = cmd.ExecuteReader();
+                    if (dr.Read())
+                    {
+                        gonderen = dr["GonderenMail"].ToString();
+                        string dbSifre = dr["Sifre"].ToString();
+                        try { sifre = SifreCoz(dbSifre, AnahtarKelime); } catch { sifre = dbSifre; }
+                        sunucu = dr["SmtpSunucu"].ToString();
+                        port = Convert.ToInt32(dr["Port"]);
+                        ssl = Convert.ToBoolean(dr["SSL"]);
+                    }
+                }
+
+                if (string.IsNullOrWhiteSpace(gonderen) || string.IsNullOrWhiteSpace(sifre))
+                {
+                    hataMesaji = "Mail ayarları tanımlanmamış. Lütfen Sistem Ayarları > Mail Ayarları kısmını doldurun.";
+                    return false;
+                }
+
+                MailMessage mail = new MailMessage();
+                mail.From = new MailAddress(gonderen, "Teknik Servis Otomasyonu");
+                mail.To.Add(aliciMail);
+                mail.Subject = konu;
+                mail.Body = icerik;
+                mail.IsBodyHtml = false;
+
+                SmtpClient smtp = new SmtpClient(sunucu, port);
+                smtp.Credentials = new NetworkCredential(gonderen, sifre);
+                smtp.EnableSsl = ssl;
+                smtp.Send(mail);
+
+                return true;
+            }
+            catch (Exception ex)
+            {
+                hataMesaji = ex.Message;
                 return false;
             }
         }
