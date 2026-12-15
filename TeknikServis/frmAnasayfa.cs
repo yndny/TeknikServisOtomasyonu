@@ -282,6 +282,7 @@ namespace TeknikServis
                     SqlCommand cmd = new SqlCommand("INSERT INTO Markalar (MarkaAdi, Silindi) VALUES (@p1, 0)", con);
                     cmd.Parameters.AddWithValue("@p1", txtMarkaIslemleriMarkaAdi.Text.Trim().ToUpper());
                     cmd.ExecuteNonQuery();
+                    Ayar.LogEkle("Ekleme", "Markalar", txtMarkaIslemleriMarkaAdi.Text.Trim().ToUpper() + " markası eklendi.");
                 }
                 MarkaDoldur();
                 txtMarkaIslemleriMarkaAdi.Text = "";
@@ -310,6 +311,7 @@ namespace TeknikServis
                     cmd.Parameters.AddWithValue("@p1", txtMarkaIslemleriMarkaAdi.Text.Trim().ToUpper());
                     cmd.Parameters.AddWithValue("@p2", lblMarkaIslemleriMarkaID.Text);
                     cmd.ExecuteNonQuery();
+                    Ayar.LogEkle("Güncelleme", "Markalar", lblMarkaIslemleriMarkaID.Text + " ID'li marka " + txtMarkaIslemleriMarkaAdi.Text.Trim().ToUpper() + " olarak güncellendi.");
                 }
                 MarkaDoldur();
                 txtMarkaIslemleriMarkaAdi.Text = "";
@@ -334,6 +336,7 @@ namespace TeknikServis
                 SqlCommand cmd = new SqlCommand("UPDATE Markalar SET Silindi=1 WHERE MarkaID=@p1", con);
                 cmd.Parameters.AddWithValue("@p1", lblMarkaIslemleriMarkaID.Text);
                 cmd.ExecuteNonQuery();
+                Ayar.LogEkle("Silme", "Markalar", lblMarkaIslemleriMarkaID.Text + " ID'li marka silindi.");
             }
 
             txtMarkaIslemleriMarkaAdi.Text = "";
@@ -385,6 +388,7 @@ namespace TeknikServis
                 SqlCommand cmd = new SqlCommand("INSERT INTO Cihazlar (CihazAdi, Silindi) VALUES (@p1, 0)", con);
                 cmd.Parameters.AddWithValue("@p1", txtCihazIslemleriCihazAdi.Text.Trim().ToUpper());
                 cmd.ExecuteNonQuery();
+                Ayar.LogEkle("Ekleme", "Cihazlar", txtCihazIslemleriCihazAdi.Text.Trim().ToUpper() + " cihaz türü eklendi.");
             }
 
             CihazDoldur();
@@ -407,6 +411,7 @@ namespace TeknikServis
                 cmd.Parameters.AddWithValue("@p1", txtCihazIslemleriCihazAdi.Text.Trim().ToUpper());
                 cmd.Parameters.AddWithValue("@p2", lblCihazIslemleriCihazID.Text);
                 cmd.ExecuteNonQuery();
+                Ayar.LogEkle("Güncelleme", "Cihazlar", lblCihazIslemleriCihazID.Text + " ID'li cihaz türü güncellendi.");
             }
 
             CihazDoldur();
@@ -427,6 +432,7 @@ namespace TeknikServis
                 SqlCommand cmd = new SqlCommand("UPDATE Cihazlar SET Silindi=1 WHERE CihazID=@p1", con);
                 cmd.Parameters.AddWithValue("@p1", lblCihazIslemleriCihazID.Text);
                 cmd.ExecuteNonQuery();
+                Ayar.LogEkle("Silme", "Cihazlar", lblCihazIslemleriCihazID.Text + " ID'li cihaz türü silindi.");
             }
 
             CihazDoldur();
@@ -478,6 +484,7 @@ namespace TeknikServis
                 SqlCommand cmd = new SqlCommand("INSERT INTO YedekParcaUstKategori (KategoriAdi, Silindi) VALUES (@p1, 0)", con);
                 cmd.Parameters.AddWithValue("@p1", txtYedekParcaKategoriAdi.Text.Trim().ToUpper());
                 cmd.ExecuteNonQuery();
+                Ayar.LogEkle("Ekleme", "YedekParcaUstKategori", txtYedekParcaKategoriAdi.Text.Trim().ToUpper() + " yedek parça kategorisi eklendi.");
             }
 
             KategoriDoldur();
@@ -500,6 +507,7 @@ namespace TeknikServis
                 cmd.Parameters.AddWithValue("@p1", txtYedekParcaKategoriAdi.Text.Trim().ToUpper());
                 cmd.Parameters.AddWithValue("@p2", lblYedekParcaKategoriIslemleriID.Text);
                 cmd.ExecuteNonQuery();
+                Ayar.LogEkle("Güncelleme", "YedekParcaUstKategori", lblYedekParcaKategoriIslemleriID.Text + " ID'li kategori güncellendi.");
             }
 
             KategoriDoldur();
@@ -520,6 +528,7 @@ namespace TeknikServis
                 SqlCommand cmd = new SqlCommand("UPDATE YedekParcaUstKategori SET Silindi=1 WHERE KategoriID=@p1", con);
                 cmd.Parameters.AddWithValue("@p1", lblYedekParcaKategoriIslemleriID.Text);
                 cmd.ExecuteNonQuery();
+                Ayar.LogEkle("Silme", "YedekParcaUstKategori", lblYedekParcaKategoriIslemleriID.Text + " ID'li kategori silindi.");
             }
 
             KategoriDoldur();
@@ -619,6 +628,10 @@ namespace TeknikServis
                     cmd.Parameters.AddWithValue("@p5", txtYedekParcaIslemleriEkOzellikler.Text.Trim());
                     cmd.Parameters.AddWithValue("@p6", Ayar.KullaniciID);
                     cmd.ExecuteNonQuery();
+                    string parcaAd = cmbYedekParcaIslemleriMarka.Text + " " + txtYedekParcaIslemleriModel.Text.Trim().ToUpper();
+                    int stokAdet = int.Parse(txtYedekParcaIslemleriStok.Text.Trim());
+                    Ayar.StokHareketiEkle(parcaAd, "Stok Girişi", stokAdet, "Yeni yedek parça stoğu eklendi.");
+                    Ayar.LogEkle("Ekleme", "YedekParca", $"{parcaAd} ({stokAdet} adet) yedek parça stoğuna eklendi.");
                 }
                 YedekParcaAlanlariSifirla();
             }
@@ -643,6 +656,10 @@ namespace TeknikServis
                     cmd.Parameters.AddWithValue("@p5", txtYedekParcaIslemleriEkOzellikler.Text.Trim());
                     cmd.Parameters.AddWithValue("@p6", lblYedekParcaIslemleriYedekParcaID.Text);
                     cmd.ExecuteNonQuery();
+                    string parcaAdGuncel = cmbYedekParcaIslemleriMarka.Text + " " + txtYedekParcaIslemleriModel.Text.Trim().ToUpper();
+                    int stokAdetGuncel = int.Parse(txtYedekParcaIslemleriStok.Text.Trim());
+                    Ayar.StokHareketiEkle(parcaAdGuncel, "Stok Güncelleme", stokAdetGuncel, "Yedek parça stok/bilgisi güncellendi.");
+                    Ayar.LogEkle("Güncelleme", "YedekParca", $"{parcaAdGuncel} (Yeni Stok: {stokAdetGuncel}) güncellendi.");
                 }
                 YedekParcaAlanlariSifirla();
             }
@@ -662,6 +679,7 @@ namespace TeknikServis
                 SqlCommand cmd = new SqlCommand("DELETE FROM YedekParca WHERE YedekParcaID=@p1", con);
                 cmd.Parameters.AddWithValue("@p1", lblYedekParcaIslemleriYedekParcaID.Text);
                 cmd.ExecuteNonQuery();
+                Ayar.LogEkle("Silme", "YedekParca", lblYedekParcaIslemleriYedekParcaID.Text + " ID'li yedek parça silindi.");
             }
             YedekParcaAlanlariSifirla();
         }
@@ -800,6 +818,7 @@ namespace TeknikServis
                     cmd.Parameters.AddWithValue("@p9", txtPersonelEkleMaas.Text.Trim());
                     cmd.Parameters.AddWithValue("@p10", Ayar.Sifrele(txtPersonelEkleSifre.Text.Trim(), Ayar.AnahtarKelime));
                     cmd.ExecuteNonQuery();
+                    Ayar.LogEkle("Ekleme", "Personel", txtPersonelEkleAdSoyad.Text.Trim() + " (" + txtPersonelEkleKullaniciAdi.Text.Trim() + ") eklendi.");
                 }
 
                 YetkiDoldur();
@@ -913,6 +932,7 @@ namespace TeknikServis
                     cmd.Parameters.AddWithValue("@p10", Ayar.Sifrele(txtPersonelDuzenleSifre.Text.Trim(), Ayar.AnahtarKelime));
                     cmd.Parameters.AddWithValue("@id", txtPersonelDuzenlePersonelNo.Text.Trim());
                     cmd.ExecuteNonQuery();
+                    Ayar.LogEkle("Güncelleme", "Personel", txtPersonelDuzenleAdSoyad.Text.Trim() + " (ID: " + txtPersonelDuzenlePersonelNo.Text.Trim() + ") bilgileri güncellendi.");
                 }
 
                 PersonelDoldur();
@@ -935,6 +955,7 @@ namespace TeknikServis
                 SqlCommand cmd = new SqlCommand("UPDATE Personel SET Silindi=1 WHERE PersonelID=@p1", con);
                 cmd.Parameters.AddWithValue("@p1", txtPersonelDuzenlePersonelNo.Text.Trim());
                 cmd.ExecuteNonQuery();
+                Ayar.LogEkle("Silme", "Personel", txtPersonelDuzenleAdSoyad.Text.Trim() + " (ID: " + txtPersonelDuzenlePersonelNo.Text.Trim() + ") silindi.");
             }
 
             PersonelDoldur();
@@ -969,7 +990,11 @@ namespace TeknikServis
                 }
             }
         }
-
+        private void btnLogKayitlari_Click(object sender, EventArgs e)
+        {
+            frmLogKayitlari logForm = new frmLogKayitlari();
+            logForm.ShowDialog();
+        }
         private void btnSistemLimitAyarlari_Click(object sender, EventArgs e)
         {
             frmSistemAyarlari sistemForm = new frmSistemAyarlari();
@@ -1025,6 +1050,7 @@ namespace TeknikServis
                     btnYedekParcaIslemleri.Visible = yParca;
                     btnYetkiIslemleri.Visible = sAyar;
                     btnSistemLimitAyarlari.Visible = sAyar;
+                    btnLogKayitlari.Visible = sAyar;
                 }
             }
         }

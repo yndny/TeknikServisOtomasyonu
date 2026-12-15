@@ -74,6 +74,7 @@ namespace TeknikServis
                     cmd2.Parameters.AddWithValue("@p4", int.TryParse(txtPort.Text.Trim(), out int port) ? port : 587);
                     cmd2.Parameters.AddWithValue("@p5", chcSSL.Checked ? 1 : 0);
                     cmd2.ExecuteNonQuery();
+                    Ayar.LogEkle("Güncelleme", "SistemAyarlari", "Kritik stok/günlük limit ve SMTP mail ayarları güncellendi.");
                 }
 
                 MessageBox.Show("Sistem, limit ve mail ayarları başarıyla kaydedildi.", "Bilgi", MessageBoxButtons.OK, MessageBoxIcon.Information);

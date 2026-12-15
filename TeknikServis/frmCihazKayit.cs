@@ -140,17 +140,21 @@ namespace TeknikServis
 
             try
             {
+                string musteriAd = txtAdSoyad.Text.Trim();
+                string cihazBilgi = $"{cmbMarka.Text} {txtModel.Text.Trim().ToUpper()} ({cmbCihazTuru.Text})";
+                string islemDurumu = cmbDurum.Text;
+                int kayitId = 0;
+
                 using (SqlConnection con = new SqlConnection(Ayar.conString))
                 {
                     con.Open();
                     int musteriId = mevcutMusteriID;
 
-                    // 1. Müşteriyi Kaydet veya Güncelle
                     if (!musteriVarMi)
                     {
                         SqlCommand cmdMusteri = new SqlCommand("INSERT INTO Musteriler (TC, AdSoyad, Mail, Telefon, Adres, KayitTarihi, KaydedenPersonel) VALUES (@p1, @p2, @p3, @p4, @p5, @p6, @p7); SELECT SCOPE_IDENTITY();", con);
                         cmdMusteri.Parameters.AddWithValue("@p1", txtTC.Text.Trim());
-                        cmdMusteri.Parameters.AddWithValue("@p2", txtAdSoyad.Text.Trim());
+                        cmdMusteri.Parameters.AddWithValue("@p2", musteriAd);
                         cmdMusteri.Parameters.AddWithValue("@p3", txtMail.Text.Trim());
                         cmdMusteri.Parameters.AddWithValue("@p4", txtTelefon.Text.Trim());
                         cmdMusteri.Parameters.AddWithValue("@p5", txtAdres.Text.Trim());
@@ -162,7 +166,7 @@ namespace TeknikServis
                     {
                         SqlCommand cmdMusteri = new SqlCommand("UPDATE Musteriler SET AdSoyad=@p2, Mail=@p3, Telefon=@p4, Adres=@p5, KayitTarihi=@p6, KaydedenPersonel=@p7 WHERE TC=@p1", con);
                         cmdMusteri.Parameters.AddWithValue("@p1", txtTC.Text.Trim());
-                        cmdMusteri.Parameters.AddWithValue("@p2", txtAdSoyad.Text.Trim());
+                        cmdMusteri.Parameters.AddWithValue("@p2", musteriAd);
                         cmdMusteri.Parameters.AddWithValue("@p3", txtMail.Text.Trim());
                         cmdMusteri.Parameters.AddWithValue("@p4", txtTelefon.Text.Trim());
                         cmdMusteri.Parameters.AddWithValue("@p5", txtAdres.Text.Trim());
@@ -171,7 +175,6 @@ namespace TeknikServis
                         cmdMusteri.ExecuteNonQuery();
                     }
 
-                    // 2. Arıza Kayıt Tablosuna Ekle ve Kayıt ID'sini Al
                     SqlCommand cmdAriza = new SqlCommand("INSERT INTO ArizaKayit (MusteriID, CihazID, MarkaID, Model, Sikayet, TahminiArizaSebebi, KayitTarihi, Durumu) VALUES (@mId, @p1, @p2, @p3, @p4, @p5, @p6, @p7); SELECT SCOPE_IDENTITY();", con);
                     cmdAriza.Parameters.AddWithValue("@mId", musteriId);
                     cmdAriza.Parameters.AddWithValue("@p1", cmbCihazTuru.SelectedValue);
@@ -181,16 +184,18 @@ namespace TeknikServis
                     cmdAriza.Parameters.AddWithValue("@p5", txtArizaTahmin.Text.Trim());
                     cmdAriza.Parameters.AddWithValue("@p6", DateTime.Now);
                     cmdAriza.Parameters.AddWithValue("@p7", cmbDurum.SelectedValue);
-                    int kayitId = Convert.ToInt32(cmdAriza.ExecuteScalar());
+                    kayitId = Convert.ToInt32(cmdAriza.ExecuteScalar());
 
-                    // 3. Arıza Detay Tablosuna Ekle
                     SqlCommand cmdDetay = new SqlCommand("INSERT INTO ArizaDetay (KayitID, IslemTarihi, YapilanIslem, YapanPersonel) VALUES (@p1, @p2, @p3, @p4)", con);
                     cmdDetay.Parameters.AddWithValue("@p1", kayitId);
                     cmdDetay.Parameters.AddWithValue("@p2", DateTime.Now);
-                    cmdDetay.Parameters.AddWithValue("@p3", cmbDurum.Text);
+                    cmdDetay.Parameters.AddWithValue("@p3", islemDurumu);
                     cmdDetay.Parameters.AddWithValue("@p4", Ayar.KullaniciID);
                     cmdDetay.ExecuteNonQuery();
                 }
+
+                Ayar.LogEkle("Ekleme", "ArizaKayit", $"{musteriAd} müşterisine ait {cihazBilgi} cihazı için #{kayitId} arıza kaydı açıldı ({islemDurumu}).");
+                Ayar.StokHareketiEkle(cihazBilgi, "Tamir / Servis Kaydı", 1, $"{musteriAd} - İşlem: {islemDurumu} | Şikayet: {txtSikayet.Text.Trim()}");
 
                 MessageBox.Show("Kayıt başarıyla gerçekleşti.", "Bilgi", MessageBoxButtons.OK, MessageBoxIcon.Information);
                 Temizle();

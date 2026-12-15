@@ -31,6 +31,66 @@ namespace TeknikServis
                 }
             }
         }
+        public static void LogEkle(string islemTuru, string tabloAdi, string aciklama)
+        {
+            try
+            {
+                using (System.Data.SqlClient.SqlConnection con = new System.Data.SqlClient.SqlConnection(conString))
+                {
+                    con.Open();
+                    string kullaniciAdi = "Sistem";
+                    if (KullaniciID > 0)
+                    {
+                        System.Data.SqlClient.SqlCommand cmdUser = new System.Data.SqlClient.SqlCommand(
+                            "SELECT AdSoyad FROM Personel WHERE PersonelID=@id", con);
+                        cmdUser.Parameters.AddWithValue("@id", KullaniciID);
+                        object sonuc = cmdUser.ExecuteScalar();
+                        if (sonuc != null) kullaniciAdi = sonuc.ToString();
+                    }
+
+                    System.Data.SqlClient.SqlCommand cmd = new System.Data.SqlClient.SqlCommand(
+                        "INSERT INTO LogKayitlari (PersonelID, KullaniciAdi, IslemTuru, TabloAdi, Aciklama) VALUES (@p1, @p2, @p3, @p4, @p5)", con);
+                    cmd.Parameters.AddWithValue("@p1", KullaniciID > 0 ? (object)KullaniciID : DBNull.Value);
+                    cmd.Parameters.AddWithValue("@p2", kullaniciAdi);
+                    cmd.Parameters.AddWithValue("@p3", islemTuru);
+                    cmd.Parameters.AddWithValue("@p4", tabloAdi);
+                    cmd.Parameters.AddWithValue("@p5", aciklama);
+                    cmd.ExecuteNonQuery();
+                }
+            }
+            catch { /* Log hatası ana işlemi durdurmasın */ }
+        }
+
+        public static void StokHareketiEkle(string parcaAdi, string islemTuru, int adet, string aciklama)
+        {
+            try
+            {
+                using (System.Data.SqlClient.SqlConnection con = new System.Data.SqlClient.SqlConnection(conString))
+                {
+                    con.Open();
+                    string kullaniciAdi = "Sistem";
+                    if (KullaniciID > 0)
+                    {
+                        System.Data.SqlClient.SqlCommand cmdUser = new System.Data.SqlClient.SqlCommand(
+                            "SELECT AdSoyad FROM Personel WHERE PersonelID=@id", con);
+                        cmdUser.Parameters.AddWithValue("@id", KullaniciID);
+                        object sonuc = cmdUser.ExecuteScalar();
+                        if (sonuc != null) kullaniciAdi = sonuc.ToString();
+                    }
+
+                    System.Data.SqlClient.SqlCommand cmd = new System.Data.SqlClient.SqlCommand(
+                        "INSERT INTO StokHareketleri (ParcaAdi, PersonelID, KullaniciAdi, IslemTuru, Adet, Aciklama) VALUES (@p1, @p2, @p3, @p4, @p5, @p6)", con);
+                    cmd.Parameters.AddWithValue("@p1", parcaAdi);
+                    cmd.Parameters.AddWithValue("@p2", KullaniciID > 0 ? (object)KullaniciID : DBNull.Value);
+                    cmd.Parameters.AddWithValue("@p3", kullaniciAdi);
+                    cmd.Parameters.AddWithValue("@p4", islemTuru);
+                    cmd.Parameters.AddWithValue("@p5", adet);
+                    cmd.Parameters.AddWithValue("@p6", aciklama);
+                    cmd.ExecuteNonQuery();
+                }
+            }
+            catch { }
+        }
         public static void OtomatikBaglantiBul()
         {
             string[] sunucular = { @".\SQLEXPRESS", "localhost", "." };

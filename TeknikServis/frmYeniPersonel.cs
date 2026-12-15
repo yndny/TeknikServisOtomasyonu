@@ -156,12 +156,15 @@ namespace TeknikServis
 
             try
             {
+                string yeniAd = txtAdSoyad.Text.Trim();
+                string yeniKAdi = txtKullaniciAdi.Text.Trim();
+
                 using (SqlConnection con = new SqlConnection(Ayar.conString))
                 {
                     con.Open();
                     SqlCommand kontrol = new SqlCommand("SELECT TC, KullaniciAdi FROM Personel WHERE (TC=@p1 OR KullaniciAdi=@p2) AND Silindi=0", con);
                     kontrol.Parameters.AddWithValue("@p1", txtTC.Text.Trim());
-                    kontrol.Parameters.AddWithValue("@p2", txtKullaniciAdi.Text.Trim());
+                    kontrol.Parameters.AddWithValue("@p2", yeniKAdi);
                     SqlDataReader dr = kontrol.ExecuteReader();
                     if (dr.Read())
                     {
@@ -172,8 +175,8 @@ namespace TeknikServis
 
                     SqlCommand cmd = new SqlCommand("INSERT INTO Personel (TC, KullaniciAdi, AdSoyad, Telefon, Mail, Adres, Gorevi, Yetkisi, CalismaDurumu, Maas, Password, Silindi) VALUES (@p1, @p2, @p3, @p4, @p5, @p6, @p7, @p8, N'Aktif', @p9, @p10, 0)", con);
                     cmd.Parameters.AddWithValue("@p1", txtTC.Text.Trim());
-                    cmd.Parameters.AddWithValue("@p2", txtKullaniciAdi.Text.Trim());
-                    cmd.Parameters.AddWithValue("@p3", txtAdSoyad.Text.Trim());
+                    cmd.Parameters.AddWithValue("@p2", yeniKAdi);
+                    cmd.Parameters.AddWithValue("@p3", yeniAd);
                     cmd.Parameters.AddWithValue("@p4", txtTelefon.Text.Trim());
                     cmd.Parameters.AddWithValue("@p5", txtMail.Text.Trim());
                     cmd.Parameters.AddWithValue("@p6", txtAdres.Text.Trim());
@@ -183,6 +186,8 @@ namespace TeknikServis
                     cmd.Parameters.AddWithValue("@p10", Ayar.Sifrele(txtSifre.Text.Trim(), Ayar.AnahtarKelime));
                     cmd.ExecuteNonQuery();
                 }
+
+                Ayar.LogEkle("Ekleme", "Personel", $"{yeniAd} ({yeniKAdi}) sisteme yeni personel olarak eklendi.");
 
                 MessageBox.Show("Yeni personel (" + txtYeniPersonelID.Text + ") başarıyla kaydedildi.", "Bilgi", MessageBoxButtons.OK, MessageBoxIcon.Information);
                 PersonelleriListele();
@@ -220,13 +225,18 @@ namespace TeknikServis
             {
                 try
                 {
+                    string silinenAd = txtAdSoyad.Text;
+                    int silinenId = seciliPersonelID;
+
                     using (SqlConnection con = new SqlConnection(Ayar.conString))
                     {
                         con.Open();
                         SqlCommand cmd = new SqlCommand("UPDATE Personel SET Silindi=1 WHERE PersonelID=@p1", con);
-                        cmd.Parameters.AddWithValue("@p1", seciliPersonelID);
+                        cmd.Parameters.AddWithValue("@p1", silinenId);
                         cmd.ExecuteNonQuery();
                     }
+
+                    Ayar.LogEkle("Silme", "Personel", $"{silinenAd} (ID: {silinenId}) personel kaydı silindi.");
 
                     MessageBox.Show("Personel kaydı başarıyla silindi.", "Bilgi", MessageBoxButtons.OK, MessageBoxIcon.Information);
                     PersonelleriListele();

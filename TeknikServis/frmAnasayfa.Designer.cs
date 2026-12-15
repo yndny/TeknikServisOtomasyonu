@@ -16,6 +16,7 @@
         private void InitializeComponent()
         {
             this.btnSistemLimitAyarlari = new System.Windows.Forms.Button();
+            this.btnLogKayitlari = new System.Windows.Forms.Button();
             this.PnlUst = new System.Windows.Forms.Panel();
             this.lblKullaniciAdi = new System.Windows.Forms.LinkLabel();
             this.pictureBox1 = new System.Windows.Forms.PictureBox();
@@ -469,6 +470,22 @@
             this.btnSistemLimitAyarlari.Text = "LİMİT VE MAİL AYARLARI";
             this.btnSistemLimitAyarlari.UseVisualStyleBackColor = false;
             this.btnSistemLimitAyarlari.Click += new System.EventHandler(this.btnSistemLimitAyarlari_Click);
+            // 
+            // btnLogKayitlari
+            // 
+            this.btnLogKayitlari.BackColor = System.Drawing.Color.DarkCyan;
+            this.btnLogKayitlari.Cursor = System.Windows.Forms.Cursors.Hand;
+            this.btnLogKayitlari.FlatAppearance.BorderSize = 0;
+            this.btnLogKayitlari.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
+            this.btnLogKayitlari.Font = new System.Drawing.Font("Tahoma", 9.5F, System.Drawing.FontStyle.Bold);
+            this.btnLogKayitlari.ForeColor = System.Drawing.Color.WhiteSmoke;
+            this.btnLogKayitlari.Location = new System.Drawing.Point(1050, 0);
+            this.btnLogKayitlari.Name = "btnLogKayitlari";
+            this.btnLogKayitlari.Size = new System.Drawing.Size(210, 81);
+            this.btnLogKayitlari.TabIndex = 11;
+            this.btnLogKayitlari.Text = "LOG & STOK HAREKETİ";
+            this.btnLogKayitlari.UseVisualStyleBackColor = false;
+            this.btnLogKayitlari.Click += new System.EventHandler(this.btnLogKayitlari_Click);
             // 
             // PnlMarkaIslemleri
             // 
@@ -1886,6 +1903,7 @@
             this.Controls.Add(this.PnlCari);
             this.Controls.Add(this.PnlCihaz);
             this.Controls.Add(this.PnlUst);
+            this.PnlSistem.Controls.Add(this.btnLogKayitlari); // Panel adın neyse onu yaz
             this.FormBorderStyle = System.Windows.Forms.FormBorderStyle.None;
             this.Name = "frmAnasayfa";
             this.StartPosition = System.Windows.Forms.FormStartPosition.CenterScreen;
@@ -1916,6 +1934,7 @@
         }
 
         private System.Windows.Forms.Button btnSistemLimitAyarlari;
+        private System.Windows.Forms.Button btnLogKayitlari;
         private System.Windows.Forms.Panel PnlUst;
         private System.Windows.Forms.Button button5;
         private System.Windows.Forms.Button button4;

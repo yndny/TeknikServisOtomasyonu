@@ -45,7 +45,6 @@ namespace TeknikServis
                 using (SqlConnection con = new SqlConnection(Ayar.conString))
                 {
                     con.Open();
-                    // Hem TripleDES şifreli parolayı hem de ilk kurulumdaki düz metin şifreyi kontrol eder
                     SqlCommand cmd = new SqlCommand(
                         "SELECT PersonelID, KullaniciAdi, Yetkisi FROM Personel WHERE KullaniciAdi=@p1 AND (Password=@p2 OR Password=@p3) AND Silindi=0", con);
                     cmd.Parameters.AddWithValue("@p1", kAdi);
@@ -55,10 +54,12 @@ namespace TeknikServis
                     SqlDataReader dr = cmd.ExecuteReader();
                     if (dr.Read())
                     {
-                        // Giriş yapan personelin bilgilerini genel ayarlara aktar
                         Ayar.KullaniciID = Convert.ToInt32(dr["PersonelID"]);
                         Ayar.KullaniciAdi = dr["KullaniciAdi"].ToString();
                         Ayar.YetkiID = dr["Yetkisi"] != DBNull.Value ? Convert.ToInt32(dr["Yetkisi"]) : 2;
+                        dr.Close();
+
+                        Ayar.LogEkle("Giriş", "Personel", Ayar.KullaniciAdi + " sisteme giriş yaptı.");
 
                         frmAnasayfa anasayfa = new frmAnasayfa();
                         anasayfa.lblKullaniciAdi.Text = Ayar.KullaniciAdi;

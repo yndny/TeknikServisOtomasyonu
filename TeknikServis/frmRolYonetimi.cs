@@ -111,6 +111,7 @@ namespace TeknikServis
                 cmd.Parameters.AddWithValue("@p6", chcCariIslemler.Checked ? 1 : 0);
                 cmd.Parameters.AddWithValue("@p7", chcSistemAyarlari.Checked ? 1 : 0);
                 cmd.ExecuteNonQuery();
+                Ayar.LogEkle(seciliYetkiID > 0 ? "Güncelleme" : "Ekleme", "Yetkilendirme", txtRolAdi.Text.Trim() + " rol yetkileri kaydedildi.");
             }
 
             MessageBox.Show("Rol ve yetkiler başarıyla kaydedildi.", "Bilgi", MessageBoxButtons.OK, MessageBoxIcon.Information);

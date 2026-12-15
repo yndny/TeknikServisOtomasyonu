@@ -95,6 +95,7 @@ namespace TeknikServis
                     cmd.Parameters.AddWithValue("@p4", string.IsNullOrEmpty(secilenResimYolu) ? (object)DBNull.Value : secilenResimYolu);
                     cmd.Parameters.AddWithValue("@id", txtPersonelID.Text.Trim());
                     cmd.ExecuteNonQuery();
+                    Ayar.LogEkle("Güncelleme", "Personel", txtAdSoyad.Text + " kendi profil iletişim bilgilerini güncelledi.");
                 }
 
                 MessageBox.Show("İletişim bilgileriniz başarıyla güncellendi.", "Bilgi", MessageBoxButtons.OK, MessageBoxIcon.Information);

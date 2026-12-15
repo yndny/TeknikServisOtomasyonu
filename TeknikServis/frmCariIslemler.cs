@@ -97,6 +97,10 @@ namespace TeknikServis
                 return;
             }
 
+            string islemTipi = seciliCariID > 0 ? "Güncelleme" : "Ekleme";
+            string musteriAd = txtMusteri.Text.Trim();
+            string tur = cmbIslemTuru.SelectedItem.ToString();
+
             using (SqlConnection con = new SqlConnection(Ayar.conString))
             {
                 con.Open();
@@ -111,15 +115,17 @@ namespace TeknikServis
                 {
                     cmd = new SqlCommand(
                         "INSERT INTO CariHareketler (MusteriFirma, IslemTuru, Tutar, Aciklama, PersonelID) VALUES (@p1, @p2, @p3, @p4, @p5)", con);
-                    cmd.Parameters.AddWithValue("@p5", DBNull.Value);
+                    cmd.Parameters.AddWithValue("@p5", Ayar.KullaniciID > 0 ? (object)Ayar.KullaniciID : DBNull.Value);
                 }
 
-                cmd.Parameters.AddWithValue("@p1", txtMusteri.Text.Trim());
-                cmd.Parameters.AddWithValue("@p2", cmbIslemTuru.SelectedItem.ToString());
+                cmd.Parameters.AddWithValue("@p1", musteriAd);
+                cmd.Parameters.AddWithValue("@p2", tur);
                 cmd.Parameters.AddWithValue("@p3", tutar);
                 cmd.Parameters.AddWithValue("@p4", txtAciklama.Text.Trim());
                 cmd.ExecuteNonQuery();
             }
+
+            Ayar.LogEkle(islemTipi, "CariHareketler", $"{musteriAd} için {tutar:N2} TL ({tur}) cari kaydı {(islemTipi == "Ekleme" ? "eklendi" : "güncellendi")}.");
 
             MessageBox.Show("Cari kayıt başarıyla kaydedildi.", "Bilgi", MessageBoxButtons.OK, MessageBoxIcon.Information);
             btnTemizle_Click(sender, e);
@@ -136,13 +142,18 @@ namespace TeknikServis
 
             if (MessageBox.Show("Seçili cari kaydını silmek istediğinize emin misiniz?", "Onay", MessageBoxButtons.YesNo, MessageBoxIcon.Question) == DialogResult.Yes)
             {
+                int silinenId = seciliCariID;
+                string silinenMusteri = txtMusteri.Text.Trim();
+
                 using (SqlConnection con = new SqlConnection(Ayar.conString))
                 {
                     con.Open();
                     SqlCommand cmd = new SqlCommand("DELETE FROM CariHareketler WHERE CariID=@id", con);
-                    cmd.Parameters.AddWithValue("@id", seciliCariID);
+                    cmd.Parameters.AddWithValue("@id", silinenId);
                     cmd.ExecuteNonQuery();
                 }
+
+                Ayar.LogEkle("Silme", "CariHareketler", $"{silinenId} ID'li ({silinenMusteri}) cari kaydı silindi.");
 
                 btnTemizle_Click(sender, e);
                 CarileriListele(txtAra.Text.Trim());
