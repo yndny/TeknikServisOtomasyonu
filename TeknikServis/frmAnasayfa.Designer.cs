@@ -27,6 +27,7 @@
             this.button1 = new System.Windows.Forms.Button();
             this.PnlCihaz = new System.Windows.Forms.Panel();
             this.btnCihazIslemleriCihazKayit = new System.Windows.Forms.Button();
+            this.btnGrafikAnaliz = new System.Windows.Forms.Button();
             this.PnlCari = new System.Windows.Forms.Panel();
             this.PnlPersonel = new System.Windows.Forms.Panel();
             this.btnPersonelDuzenle = new System.Windows.Forms.Button();
@@ -286,6 +287,7 @@
             // 
             this.PnlCihaz.BackColor = System.Drawing.Color.DarkCyan;
             this.PnlCihaz.Controls.Add(this.btnCihazIslemleriCihazKayit);
+            this.PnlCihaz.Controls.Add(this.btnGrafikAnaliz);
             this.PnlCihaz.Location = new System.Drawing.Point(0, 87);
             this.PnlCihaz.Name = "PnlCihaz";
             this.PnlCihaz.Size = new System.Drawing.Size(1289, 81);
@@ -307,6 +309,22 @@
             this.btnCihazIslemleriCihazKayit.Text = "CİHAZ KAYDI YAP";
             this.btnCihazIslemleriCihazKayit.UseVisualStyleBackColor = false;
             this.btnCihazIslemleriCihazKayit.Click += new System.EventHandler(this.btnCihazIslemleriCihazKayit_Click);
+            // 
+            // btnGrafikAnaliz
+            // 
+            this.btnGrafikAnaliz.BackColor = System.Drawing.Color.DarkCyan;
+            this.btnGrafikAnaliz.Cursor = System.Windows.Forms.Cursors.Hand;
+            this.btnGrafikAnaliz.FlatAppearance.BorderSize = 0;
+            this.btnGrafikAnaliz.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
+            this.btnGrafikAnaliz.Font = new System.Drawing.Font("Tahoma", 9.5F, System.Drawing.FontStyle.Bold);
+            this.btnGrafikAnaliz.ForeColor = System.Drawing.Color.WhiteSmoke;
+            this.btnGrafikAnaliz.Location = new System.Drawing.Point(210, 0);
+            this.btnGrafikAnaliz.Name = "btnGrafikAnaliz";
+            this.btnGrafikAnaliz.Size = new System.Drawing.Size(210, 81);
+            this.btnGrafikAnaliz.TabIndex = 1;
+            this.btnGrafikAnaliz.Text = "GRAFİK & PERFORMANS\r\nANALİZİ";
+            this.btnGrafikAnaliz.UseVisualStyleBackColor = false;
+            this.btnGrafikAnaliz.Click += new System.EventHandler(this.btnGrafikAnaliz_Click);
             // 
             // PnlCari
             // 
@@ -2062,5 +2080,6 @@
         private System.Windows.Forms.TextBox txtPersonelDuzenlePersonelNo;
         private System.Windows.Forms.Label lblPDPersonelNo;
         private System.Windows.Forms.ListBox lstPersonelAdlari;
+        private System.Windows.Forms.Button btnGrafikAnaliz;
     }
 }

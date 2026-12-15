@@ -995,6 +995,11 @@ namespace TeknikServis
             frmLogKayitlari logForm = new frmLogKayitlari();
             logForm.ShowDialog();
         }
+        private void btnGrafikAnaliz_Click(object sender, EventArgs e)
+        {
+            frmGrafikAnaliz grafikForm = new frmGrafikAnaliz();
+            grafikForm.ShowDialog();
+        }
         private void btnSistemLimitAyarlari_Click(object sender, EventArgs e)
         {
             frmSistemAyarlari sistemForm = new frmSistemAyarlari();
@@ -1029,6 +1034,8 @@ namespace TeknikServis
                     bool yParca = Convert.ToBoolean(dr["YedekParcaIslemleri"]);
                     bool cIslem = Convert.ToBoolean(dr["CariIslemleri"]);
                     bool sAyar = Convert.ToBoolean(dr["SistemAyarlari"]);
+
+                    btnGrafikAnaliz.Visible = kAc || kTamamla || sAyar;
 
                     // 1. CİHAZ İŞLEMLERİ (Servis & Müşteri Hizmetleri)
                     button1.Visible = kAc || kTamamla;
